@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindIn (飞引) - 你的全能AI科研伙伴</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4A69FF;   /* FindIn 品牌蓝 */
+            --secondary-color: #8A54FF; /* FindIn 品牌紫 */
+            --dark-blue: #0D1128;      /* 深色背景 */
+            --light-gray: #f5f7fa;     /* 浅灰背景 */
+            --text-color: #333;
+            --font-main: 'Noto Sans SC', 'Lato', sans-serif;
+            --font-heading: 'Montserrat', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            margin: 0;
+            color: var(--text-color);
+            background-color: #fff;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        /* --- 1. 顶部英雄区 --- */
+        .hero {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, #1c2349 100%);
+            color: white;
+            padding: 100px 0 80px 0;
+            text-align: center;
+        }
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 3.2em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .hero h1 span {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.2em;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            opacity: 0.9;
+        }
+        .cta-button {
+            background-image: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(74, 105, 255, 0.3);
+        }
+
+        /* --- 2. 通用区块样式 --- */
+        .section {
+            padding: 80px 0;
+        }
+        .section.light-bg {
+            background-color: var(--light-gray);
+        }
+        .section-title {
+            text-align: center;
+            font-family: var(--font-heading);
+            font-size: 2.5em;
+            color: var(--dark-blue);
+            margin-bottom: 60px;
+        }
+
+        /* --- 3. 产品插画展示区 --- */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+        }
+        .illustration-wrapper {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0, 40, 100, 0.1);
+            padding: 20px;
+            overflow: hidden;
+        }
+        .showcase-content h3 {
+            font-family: var(--font-heading);
+            font-size: 2.2em;
+            color: var(--dark-blue);
+            margin-top: 0;
+        }
+        .showcase-content p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .feature-list li::before {
+            content: '✓';
+            color: var(--primary-color);
+            font-size: 1.5em;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        /* --- 4. 应用情景区 --- */
+        .scenarios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .scenario-card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-color);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .scenario-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+        .scenario-icon {
+            font-size: 3.5em;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        .scenario-card h3 {
+            font-family: var(--font-main);
+            font-weight: 700;
+            font-size: 1.5em;
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+        }
+        .scenario-card p {
+            font-size: 1em;
+            line-height: 1.7;
+            color: #555;
+            margin-top: 0;
+        }
+        .scenario-card .challenge {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        /* --- 5. 操作指南区 --- */
+        .workflow-timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            padding-top: 40px;
+        }
+        .workflow-timeline::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+            z-index: 1;
+        }
+        .workflow-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border: 4px solid;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5em;
+            margin: 0 auto 20px auto;
+        }
+        .step-1 .step-icon { border-color: var(--primary-color); }
+        .step-2 .step-icon { border-color: #6A60FF; }
+        .step-3 .step-icon { border-color: #7C58FF; }
+        .step-4 .step-icon { border-color: var(--secondary-color); }
+        .workflow-step h4 {
+            font-family: var(--font-main);
+            font-weight: 700;
+            font-size: 1.3em;
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+        }
+        .workflow-step p {
+            font-size: 0.95em;
+            line-height: 1.6;
+            color: #555;
+            padding: 0 10px;
+        }
+        
+        /* --- 6. 响应式设计 --- */
+        @media (max-width: 900px) {
+            .showcase-grid { grid-template-columns: 1fr; }
+            .showcase-grid .illustration-wrapper { order: -1; }
+            .hero h1 { font-size: 2.5em; }
+            .workflow-timeline { flex-direction: column; align-items: center; gap: 40px; }
+            .workflow-timeline::before { display: none; }
+        }
+        
+        /* --- 7. 页脚 --- */
+        .footer {
+            background-color: var(--dark-blue);
+            color: white;
+            text-align: center;
+            padding: 60px 0;
+        }
+        .footer h2 {
+            font-family: var(--font-heading);
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+        .footer p {
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================= 1. 顶部英雄区 ======================= -->
+    <header class="hero">
+        <div class="container">
+            <h1>你的全能 <span>AI科研伙伴</span></h1>
+            <p>从精准文献检索、AI精读到专业学术写作，FindIn (飞引) 为你的科研注入AI动力，一站式提升全流程效率。</p>
+            <a href="https://findinai.cn/" target="_blank" rel="noopener noreferrer" class="cta-button">立即体验AI加速</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ======================= 2. 核心功能: AI精读 ======================= -->
+        <section class="section">
+            <div class="container">
+                <div class="showcase-grid">
+                    <div class="showcase-content">
+                        <h3>AI精读，秒解万字长文</h3>
+                        <p>上传任何一篇文献，AI将为你深度解析。无论是快速获取核心观点，还是针对细节进行提问，都能得到精准回答。</p>
+                        <ul class="feature-list">
+                            <li>自动生成结构化摘要</li>
+                            <li>智能问答，精准定位原文</li>
+                            <li>快速提炼研究方法与结论</li>
+                        </ul>
+                    </div>
+                    <div class="illustration-wrapper">
+                        <!-- SVG 插画 1: AI精读 -->
+                        <svg viewBox="0 0 500 350" xmlns="http://www.w3.org/2000/svg">
+                            <defs><linearGradient id="grad_ai" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4A69FF"/><stop offset="100%" stop-color="#8A54FF"/></linearGradient></defs>
+                            <rect x="30" y="50" width="200" height="250" rx="10" fill="#fff" stroke="#e0e8f0" stroke-width="2"/>
+                            <text x="130" y="80" text-anchor="middle" font-family="var(--font-heading)" font-size="14" fill="#333">Abstract</text>
+                            <rect x="50" y="100" width="160" height="6" rx="3" fill="#e0e8f0"/><rect x="50" y="115" width="160" height="6" rx="3" fill="#e0e8f0"/><rect x="50" y="130" width="120" height="6" rx="3" fill="#e0e8f0"/>
+                            <text x="130" y="170" text-anchor="middle" font-family="var(--font-heading)" font-size="14" fill="#333">Methods</text>
+                            <rect x="50" y="190" width="160" height="6" rx="3" fill="#e0e8f0"/><rect x="50" y="205" width="140" height="6" rx="3" fill="#e0e8f0"/>
+
+                            <path d="M 240 160 C 270 140, 270 210, 240 190" stroke="url(#grad_ai)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-dasharray="5 5"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="2s" repeatCount="indefinite"/></path>
+                            <path d="M 240 160 C 270 140, 270 210, 240 190" stroke="url(#grad_ai)" stroke-width="2.5" fill="none" stroke-linecap="round" transform="rotate(180, 255, 175)"/>
+                            
+                            <rect x="290" y="50" width="180" height="250" rx="10" fill="var(--dark-blue)"/>
+                            <rect x="305" y="65" width="110" height="25" rx="12.5" fill="#2c3258"/><text x="360" y="81" text-anchor="middle" font-family="var(--font-main)" font-size="10" fill="#a8b2d3">总结这篇论文</text>
+                            <rect x="345" y="100" width="110" height="40" rx="12.5" fill="url(#grad_ai)"/><text x="400" y="125" text-anchor="middle" font-family="var(--font-main)" font-size="10" fill="#fff">好的，核心是...</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= 3. 核心功能: AI写作 ======================= -->
+        <section class="section light-bg">
+            <div class="container">
+                <div class="showcase-grid">
+                    <div class="illustration-wrapper">
+                        <!-- SVG 插画 2: AI写作与润色 -->
+                        <svg viewBox="0 0 500 350" xmlns="http://www.w3.org/2000/svg">
+                            <defs><linearGradient id="grad_sparkle" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8A54FF"/><stop offset="100%" stop-color="#4A69FF"/></linearGradient></defs>
+                            <rect x="30" y="50" width="200" height="250" rx="10" fill="#fff" stroke="#e0e8f0" stroke-width="2"/>
+                            <text x="130" y="80" text-anchor="middle" font-family="var(--font-heading)" font-size="14" fill="#aaa">Before</text>
+                            <rect x="50" y="100" width="160" height="6" rx="3" fill="#d0d8e0"/><rect x="50" y="115" width="120" height="6" rx="3" fill="#d0d8e0"/>
+                            <path d="M 50 145 C 60 135, 70 145, 80 140" stroke="#FF5A5A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                            <rect x="50" y="155" width="160" height="6" rx="3" fill="#d0d8e0"/>
+
+                            <path d="M 270 50 L 270 300" stroke="#e0e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+                            
+                            <rect x="300" y="50" width="170" height="250" rx="10" fill="#fff" stroke="url(#grad_ai)" stroke-width="2"/>
+                            <text x="385" y="80" text-anchor="middle" font-family="var(--font-heading)" font-size="14" fill="var(--primary-color)">After</text>
+                            <rect x="320" y="100" width="130" height="6" rx="3" fill="#a8b2d3"/><rect x="320" y="115" width="130" height="6" rx="3" fill="#a8b2d3"/><rect x="320" y="130" width="100" height="6" rx="3" fill="#a8b2d3"/><rect x="320" y="155" width="130" height="6" rx="3" fill="#a8b2d3"/>
+                            
+                            <g transform="translate(250, 175) scale(1.2)">
+                                <path d="M 0 -15 L 5 -5 L 15 0 L 5 5 L 0 15 L -5 5 L -15 0 L -5 -5 Z" fill="url(#grad_sparkle)"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite"/></path>
+                                <path d="M 0 -8 L 2 -2 L 8 0 L 2 2 L 0 8 L -2 2 L -8 0 L -2 -2 Z" fill="#fff" opacity="0.8"><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="8s" repeatCount="indefinite"/></path>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="showcase-content">
+                        <h3>AI润色，成就专业写作</h3>
+                        <p>无论是中译英、语法纠错，还是优化表达使其更地道、更具学术性，FindIn 都能帮你轻松搞定，让语言不再是科研的障碍。</p>
+                        <ul class="feature-list">
+                            <li>学术级翻译，精准传达原意</li>
+                            <li>智能语法纠错与校对</li>
+                            <li>一键润色，优化行文风格</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ======================= 4. 应用情景区 ======================= -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">为真实科研场景而生</h2>
+                <div class="scenarios-grid">
+                    <div class="scenario-card">
+                        <div class="scenario-icon">⏱️</div>
+                        <h3>快速筛选文献</h3>
+                        <p class="challenge">痛点：下载一堆PDF，却不知哪篇最关键，时间浪费在无效阅读上？</p>
+                        <p><strong>解决方案：</strong>无需通读全文，直接向AI提问“这篇论文用了什么方法？”，几秒钟即可判断其价值。</p>
+                    </div>
+                    <div class="scenario-card">
+                        <div class="scenario-icon">✍️</div>
+                        <h3>攻克英文写作</h3>
+                        <p class="challenge">痛点：中式英语表达不地道，语法错误频出，被审稿人诟病？</p>
+                        <p><strong>解决方案：</strong>将写好的段落交给AI一键润色，获得堪比母语者的专业、流畅表达，极大提升论文质量。</p>
+                    </div>
+                    <div class="scenario-card">
+                        <div class="scenario-icon">💡</div>
+                        <h3>激发创新灵感</h3>
+                        <p class="challenge">痛点：开题报告或构思新项目时，缺乏创新点，思路枯竭？</p>
+                        <p><strong>解决方案：</strong>与AI进行头脑风暴，探讨某项研究的未来方向或潜在缺陷，从对话中迸发新灵感。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= 5. 快速上手指南 ======================= -->
+        <section class="section light-bg">
+            <div class="container">
+                <h2 class="section-title">四步开启智能科研</h2>
+                <div class="workflow-timeline">
+                    <div class="workflow-step step-1">
+                        <div class="step-icon">🎯</div>
+                        <h4>1. 提出需求</h4>
+                        <p>无论是搜索、阅读还是写作，直接用自然语言向AI下达指令。</p>
+                    </div>
+                    <div class="workflow-step step-2">
+                        <div class="step-icon">🤖</div>
+                        <h4>2. AI智能处理</h4>
+                        <p>FindIn强大的AI引擎会立刻理解你的意图，并开始处理任务。</p>
+                    </div>
+                    <div class="workflow-step step-3">
+                        <div class="step-icon">✨</div>
+                        <h4>3. 获取精准结果</h4>
+                        <p>获得AI生成的摘要、润色后的文本或精准的文献列表。</p>
+                    </div>
+                    <div class="workflow-step step-4">
+                        <div class="step-icon">🚀</div>
+                        <h4>4. 加速科研进程</h4>
+                        <p>将节省的大量时间投入到更富创造性的核心研究工作中去。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- ======================= 6. 底部行动号召区 ======================= -->
+    <footer class="footer">
+        <div class="container">
+            <h2>即刻开启你的智能科研新范式</h2>
+            <p>加入数万名顶尖研究者与学子的行列，让FindIn成为你最得力的科研伙伴。<br>立即注册，体验AI的力量。</p>
+            <a href="https://findinai.cn/" target="_blank" rel="noopener noreferrer" class="cta-button">访问 FindIn (飞引) 官网</a>
+        </div>
+    </footer>
+
+</body>
+</html>

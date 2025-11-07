@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paper Digest - 3分钟跟上科研前沿</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #FFC300;   /* Paper Digest 品牌黄 */
+            --secondary-color: #6D28D9; /* 辅助品牌紫 */
+            --dark-blue: #1a202c;      /* 深色背景 (炭黑) */
+            --light-gray: #f7fafc;     /* 浅灰背景 */
+            --text-color: #2d3748;
+            --font-main: 'Noto Sans SC', 'Lato', sans-serif;
+            --font-heading: 'Montserrat', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            margin: 0;
+            color: var(--text-color);
+            background-color: #fff;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        /* --- 1. 顶部英雄区 --- */
+        .hero {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 100px 0 80px 0;
+            text-align: center;
+        }
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 3.2em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .hero h1 span {
+            color: var(--primary-color);
+        }
+        .hero p {
+            font-size: 1.2em;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            opacity: 0.9;
+        }
+        .cta-button {
+            background-color: var(--primary-color);
+            color: var(--dark-blue);
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 195, 0, 0.3);
+        }
+
+        /* --- 2. 通用区块样式 --- */
+        .section {
+            padding: 80px 0;
+        }
+        .section.light-bg {
+            background-color: var(--light-gray);
+        }
+        .section-title {
+            text-align: center;
+            font-family: var(--font-heading);
+            font-size: 2.5em;
+            color: var(--dark-blue);
+            margin-bottom: 60px;
+        }
+
+        /* --- 3. 产品插画展示区 --- */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+        }
+        .illustration-wrapper {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0, 40, 100, 0.1);
+            padding: 20px;
+            overflow: hidden;
+        }
+        .showcase-content h3 {
+            font-family: var(--font-heading);
+            font-size: 2.2em;
+            color: var(--dark-blue);
+            margin-top: 0;
+        }
+        .showcase-content p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .feature-list li::before {
+            content: '✓';
+            color: var(--primary-color);
+            font-size: 1.5em;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        /* --- 4. 应用情景区 --- */
+        .scenarios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .scenario-card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-color);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .scenario-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+        .scenario-icon {
+            font-size: 3.5em;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        .scenario-card h3 {
+            font-family: var(--font-main);
+            font-weight: 700;
+            font-size: 1.5em;
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+        }
+        .scenario-card p {
+            font-size: 1em;
+            line-height: 1.7;
+            color: #555;
+            margin-top: 0;
+        }
+        .scenario-card .challenge {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        /* --- 5. 操作指南区 --- */
+        .workflow-timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            padding-top: 40px;
+        }
+        .workflow-timeline::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+            z-index: 1;
+        }
+        .workflow-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border: 4px solid;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5em;
+            margin: 0 auto 20px auto;
+        }
+        .step-1 .step-icon { border-color: var(--primary-color); }
+        .step-2 .step-icon { border-color: #D6A42E; }
+        .step-3 .step-icon { border-color: #A9865D; }
+        .step-4 .step-icon { border-color: var(--secondary-color); }
+        .workflow-step h4 {
+            font-family: var(--font-main);
+            font-weight: 700;
+            font-size: 1.3em;
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+        }
+        .workflow-step p {
+            font-size: 0.95em;
+            line-height: 1.6;
+            color: #555;
+            padding: 0 10px;
+        }
+        
+        /* --- 6. 响应式设计 --- */
+        @media (max-width: 900px) {
+            .showcase-grid { grid-template-columns: 1fr; }
+            .showcase-grid .illustration-wrapper { order: -1; }
+            .hero h1 { font-size: 2.5em; }
+            .workflow-timeline { flex-direction: column; align-items: center; gap: 40px; }
+            .workflow-timeline::before { display: none; }
+        }
+        
+        /* --- 7. 页脚 --- */
+        .footer {
+            background-color: var(--dark-blue);
+            color: white;
+            text-align: center;
+            padding: 60px 0;
+        }
+        .footer h2 {
+            font-family: var(--font-heading);
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+        .footer p {
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================= 1. 顶部英雄区 ======================= -->
+    <header class="hero">
+        <div class="container">
+            <h1><span>3分钟</span>，跟上科研前沿</h1>
+            <p>从繁琐的文献阅读中解放出来。Paper Digest 将最新、最重要的研究成果，浓缩成精华摘要，让你直达核心。</p>
+            <a href="https://www.paperdigest.org/" target="_blank" rel="noopener noreferrer" class="cta-button">开始高效阅读</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ======================= 2. 核心功能: AI生成式摘要 ======================= -->
+        <section class="section">
+            <div class="container">
+                <div class="showcase-grid">
+                    <div class="showcase-content">
+                        <h3>AI生成式摘要</h3>
+                        <p>无论是上传PDF，还是提供链接，AI都能在几分钟内为你生成一份条理清晰、覆盖核心要点的单页摘要报告。</p>
+                        <ul class="feature-list">
+                            <li>快速掌握论文核心思想</li>
+                            <li>结构化呈现，易于理解</li>
+                            <li>极大缩短文献筛选时间</li>
+                        </ul>
+                    </div>
+                    <div class="illustration-wrapper">
+                        <!-- SVG 插画 1: 文献浓缩 -->
+                        <svg viewBox="0 0 500 350" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="30" y="50" width="180" height="250" rx="10" fill="#fff" stroke="#e0e8f0" stroke-width="2"/>
+                            <text x="120" y="80" text-anchor="middle" font-size="12" fill="#aaa">耗时60分钟的原文</text>
+                            <rect x="50" y="100" width="140" height="6" rx="3" fill="#e0e8f0"/><rect x="50" y="115" width="140" height="6" rx="3" fill="#e0e8f0"/><rect x="50" y="130" width="140" height="6" rx="3" fill="#e0e8f0"/><rect x="50" y="145" width="140" height="6" rx="3" fill="#e0e8f0"/><rect x="50" y="160" width="140" height="6" rx="3" fill="#e0e8f0"/><rect x="50" y="175" width="140" height="6" rx="3" fill="#e0e8f0"/><rect x="50" y="190" width="140" height="6" rx="3" fill="#e0e8f0"/><rect x="50" y="205" width="140" height="6" rx="3" fill="#e0e8f0"/><rect x="50" y="220" width="100" height="6" rx="3" fill="#e0e8f0"/>
+
+                            <path d="M 230 175 L 280 175" stroke="#ccc" stroke-width="2" stroke-dasharray="5 5"><animate attributeName="stroke-dashoffset" from="10" to="0" dur="1s" repeatCount="indefinite"/></path>
+                            <path d="M 280 175 L 270 170 L 270 180 Z" fill="#ccc"/>
+                            
+                            <rect x="300" y="100" width="170" height="150" rx="10" fill="#fff" stroke="var(--primary-color)" stroke-width="2.5"/>
+                            <text x="385" y="130" text-anchor="middle" font-size="12" fill="#555">3分钟精华摘要</text>
+                            <circle cx="320" cy="155" r="3" fill="var(--primary-color)"/><rect x="330" y="152" width="120" height="6" rx="3" fill="#a8b2d3"/>
+                            <circle cx="320" cy="175" r="3" fill="var(--primary-color)"/><rect x="330" y="172" width="120" height="6" rx="3" fill="#a8b2d3"/>
+                            <circle cx="320" cy="195" r="3" fill="var(--primary-color)"/><rect x="330" y="192" width="90" height="6" rx="3" fill="#a8b2d3"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= 3. 核心功能: 文献综述生成 ======================= -->
+        <section class="section light-bg">
+            <div class="container">
+                <div class="showcase-grid">
+                    <div class="illustration-wrapper">
+                        <!-- SVG 插画 2: 自动生成综述 -->
+                        <svg viewBox="0 0 500 350" xmlns="http://www.w3.org/2000/svg">
+                            <g id="input">
+                                <rect x="30" y="80" width="180" height="40" rx="20" fill="#fff" stroke="#e0e8f0"/>
+                                <text x="50" y="105" font-size="12" fill="#555">输入关键词...</text>
+                                <rect x="30" y="140" width="120" height="30" rx="15" fill="#f0f0f0"><text x="90" y="160" font-size="11" fill="#777" text-anchor="middle">Machine Learning</text></rect>
+                                <rect x="30" y="180" width="100" height="30" rx="15" fill="#f0f0f0"><text x="80" y="200" font-size="11" fill="#777" text-anchor="middle">NLP</text></rect>
+                            </g>
+
+                            <g transform="translate(250, 175)">
+                                <circle cx="0" cy="0" r="20" fill="var(--secondary-color)" opacity="0.8"/>
+                                <circle cx="0" cy="0" r="10" fill="#fff"/>
+                                <path d="M 0 -25 L 0 25 M -25 0 L 25 0" stroke="var(--secondary-color)" stroke-width="1.5" stroke-linecap="round" opacity="0.6">
+                                    <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite"/>
+                                </path>
+                            </g>
+                            
+                            <g id="output">
+                                <rect x="300" y="50" width="170" height="250" rx="10" fill="#fff" stroke="var(--primary-color)" stroke-width="2"/>
+                                <text x="385" y="80" text-anchor="middle" font-family="var(--font-heading)" font-size="14" fill="var(--dark-blue)">文献综述</text>
+                                <rect x="320" y="100" width="130" height="6" rx="3" fill="#e0e8f0"/><rect x="320" y="115" width="130" height="6" rx="3" fill="#e0e8f0"/><rect x="320" y="130" width="100" height="6" rx="3" fill="#e0e8f0"/>
+                                <rect x="320" y="155" width="130" height="6" rx="3" fill="#e0e8f0"/><rect x="320" y="170" width="130" height="6" rx="3" fill="#e0e8f0"/><rect x="320" y="185" width="80" height="6" rx="3" fill="#e0e8f0"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="showcase-content">
+                        <h3>自动生成文献综述</h3>
+                        <p>只需提供研究主题的关键词，Paper Digest 的AI引擎就能自动搜索、筛选并整合相关文献，为你生成一份结构完整的文献综述初稿。</p>
+                        <ul class="feature-list">
+                            <li>数小时内完成数周工作量</li>
+                            <li>快速启动你的论文写作</li>
+                            <li>全面概览领域研究现状</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ======================= 4. 应用情景区 ======================= -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">专为高效科研设计</h2>
+                <div class="scenarios-grid">
+                    <div class="scenario-card">
+                        <div class="scenario-icon">📰</div>
+                        <h3>订阅领域周报</h3>
+                        <p class="challenge">痛点：领域发展太快，顶级会议论文看不完，感觉要被淘汰？</p>
+                        <p><strong>解决方案：</strong>订阅你所在领域的周报，每周定时收取TOP 10论文的精华摘要，轻松保持知识更新。</p>
+                    </div>
+                    <div class="scenario-card">
+                        <div class="scenario-icon">🚀</div>
+                        <h3>启动新课题研究</h3>
+                        <p class="challenge">痛点：进入一个全新方向，如何快速建立知识框架，避免走弯路？</p>
+                        <p><strong>解决方案：</strong>使用“文献综述生成”功能，快速获得该领域的全局视野和关键论文列表，高效开题。</p>
+                    </div>
+                    <div class="scenario-card">
+                        <div class="scenario-icon">✅</div>
+                        <h3>批量筛选文献</h3>
+                        <p class="challenge">痛点：下载了20篇PDF，到底哪几篇才最相关、最值得精读？</p>
+                        <p><strong>解决方案：</strong>将它们全部交给Paper Digest，用3分钟摘要快速“试读”，精准筛选出最有价值的文献。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= 5. 快速上手指南 ======================= -->
+        <section class="section light-bg">
+            <div class="container">
+                <h2 class="section-title">三步开启效率革命</h2>
+                <div class="workflow-timeline" style="grid-template-columns: repeat(3, 1fr); padding: 40px 10%;">
+                     <div class="workflow-step step-1">
+                        <div class="step-icon">📤</div>
+                        <h4>1. 提交需求</h4>
+                        <p>上传一篇论文，或输入你感兴趣的几个关键词。</p>
+                    </div>
+                    <div class="workflow-step step-2">
+                        <div class="step-icon">🤖</div>
+                        <h4>2. AI浓缩精华</h4>
+                        <p>Paper Digest 强大的AI引擎为你阅读、分析并提炼核心。</p>
+                    </div>
+                    <div class="workflow-step step-3">
+                        <div class="step-icon">⚡️</div>
+                        <h4>3. 获取洞察</h4>
+                        <p>在几分钟内，获得条理清晰的摘要或综述，加速你的研究进程。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- ======================= 6. 底部行动号召区 ======================= -->
+    <footer class="footer">
+        <div class="container">
+            <h2>准备好告别无效阅读了吗？</h2>
+            <p>加入全球研究者的行列，把宝贵的时间还给创新与思考。<br>立即体验，让科研更高效。</p>
+            <a href="https://www.paperdigest.org/" target="_blank" rel="noopener noreferrer" class="cta-button">访问 Paper Digest 官网</a>
+        </div>
+    </footer>
+
+</body>
+</html>
